@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Generator Master Prompt Skill Motion</title>
+<title>Bengkel Prompt Video</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Figtree:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#f2f4f8;--panel:#fff;--ink:#141a2b;--mute:#5d6783;--line:#d9deea;--acc:#5b3df5;--acc-ink:#fff;--code:#0f1424;--code-ink:#dfe6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -45,7 +45,7 @@ button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
 </head>
 <body>
 <header>
-<h1>Generator Master Prompt Skill Motion</h1>
+<h1>Bengkel Prompt Video</h1>
 <p>Pilih gaya visual dari referensi, isi topik dan poin materi, lalu salin hasilnya sebagai file SKILL.md siap pakai untuk video edukasi vertikal 9:16.</p>
 </header>
 <main>
@@ -152,7 +152,17 @@ vis:function(c){return [
 "- **Tipografi:** *Plus Jakarta Sans* atau *Nunito*; Bold 700 untuk judul dan poin, Medium 500 untuk detail."];},
 lay:["- **Header (20%):** Pill badge `"+"#112240"+"` berteks kuning kapital dan judul maksimal 3-4 kata.","- **Area Utama (55%, asimetris):** Kiri 35% mentor line-art menunjuk ke kartu; kanan 65% tumpukan 4-5 kartu: kategori kuning, dua sub-poin putih, kartu data/rumus, kartu kesimpulan biru dongker.","- **Subtitle (15% bawah):** Kapsul `"+"#112240"+"` dengan kata kunci disorot kuning."],
 anim:["- **Staggered Pop-In:** Judul dan mentor fade-up detik 0-1; kartu muncul satu per satu (slide-left + scale) dengan `cubic-bezier(0.34, 1.56, 0.64, 1)`.","- **Idle Motion:** Mentor bernapas atau mengangguk ringan.","- **Subtitle Sinkron:** Caption berganti mengikuti kata kunci tiap kartu."],
-sfx:["Soft pop saat kartu muncul","Whoosh halus pada pergantian poin"]}
+sfx:["Soft pop saat kartu muncul","Whoosh halus pada pergantian poin"]},
+broll:{n:"Video B-Roll Nyata + Pop-Caption",d:"Cuplikan video nyata (stock B-roll), judul overlay tengah, pil kuning, subtitle ber-outline tebal",u:"adegan",us:"adegan",stack:"FFmpeg / MoviePy dengan klip dari folder aset lokal atau Pexels API",
+c:[["Teks putih","#FFFFFF"],["Kuning pil & kata kunci","#FACC15"],["Outline subtitle","#000000"]],
+vis:function(c){return [
+"- **Resolusi & Rasio:** 1080x1920 piksel (9:16), 30 FPS.",
+"- **Lapisan Latar (B-Roll):** Klip video nyata beresolusi tinggi, berganti setiap 3-4 detik mengikuti konteks kalimat narasi. Tambahkan lapisan gelap tipis `rgba(0, 0, 0, 0.25)` agar teks putih selalu kontras.",
+"- **Judul Pembuka (detik 0-3):** Judul utama `"+c[0]+"` dengan *Plus Jakarta Sans Bold* 64px dan drop shadow lembut di tengah layar. Di bawahnya pil persegi panjang membulat `"+c[1]+"` dengan teks hitam kecil (`@nama_akun` atau kategori `FAKTA SAINS`).",
+"- **Subtitle Dinamis (Pop-Caption):** Per 2-3 kata di area tengah-bawah mengikuti ketukan suara. *Montserrat ExtraBold* 48px, warna `"+c[0]+"` dengan garis tepi `4px solid "+c[2]+"`; kata kunci utama otomatis berubah menjadi `"+c[1]+"`."];},
+lay:["- **Tengah Layar:** Judul pembuka dan pil kuning pada detik 0-3.","- **Tengah-Bawah:** Pop-caption per 2-3 kata, di atas area UI Reels/TikTok.","- **Seluruh Layar:** B-roll vertikal dengan lapisan gelap tipis."],
+anim:["- **Pergantian B-Roll:** Ganti klip setiap 3-4 detik, tepat di batas kalimat atau frasa narasi.","- **Pop-Caption:** Teks muncul dengan efek pop singkat; kata kunci langsung berwarna kuning.","- **Otomatisasi B-Roll:** Pecah naskah menjadi 5-6 adegan pendek, tentukan kata kunci pencarian bahasa Inggris tiap adegan (mis. *ocean waves sunset aerial*), ambil klip vertikal dari folder lokal atau Pexels API, potong sesuai durasi suara, lalu tempel judul dan subtitle dengan FFmpeg / MoviePy."],
+sfx:["Soft pop saat judul atau kata kunci muncul","Whoosh berfrekuensi rendah pada pergantian klip utama"]}
 };
 var $=function(i){return document.getElementById(i)};
 var cur="notebook",cols={},nameEdited=false;
@@ -195,7 +205,8 @@ L.push("### "+s.u[0].toUpperCase()+s.u.slice(1)+" "+(i+1)+" (`"+lab+"` | "+tm(st
 if(i>0&&cur==="notebook")L.push("- **Transisi:** Efek balik halaman kertas ke kiri dengan SFX kertas dibalik.");
 if(i>0&&cur==="cosmic")L.push("- **Transisi:** Morph atau zoom mulus dari elemen "+s.u+" sebelumnya.");
 if(cur==="bento")L.push("- **Kartu Aktif:** Kartu "+(i+1)+" berubah menjadi oranye terakota; kartu sebelumnya meredup. Label kartu: 1-3 kata dari \""+a.t+"\".");
-L.push("- **Visual:** Rancang ilustrasi untuk \""+a.t+"\" sesuai identitas visual di atas; gunakan animasi dan transisi dari bagian 4.");
+if(cur==="broll"&&i===0)L.push("- **Judul Pembuka (detik 0-3):** Tampilkan judul utama \""+topic+"\" dan pil kuning kategori/akun di tengah layar.");
+L.push(cur==="broll"?"- **B-Roll:** Kata kunci pencarian (Inggris) untuk \""+a.t+"\": [isi 1-2 kata kunci]. Pecah menjadi klip 3-4 detik dan potong sesuai kalimat VO.":"- **Visual:** Rancang ilustrasi untuk \""+a.t+"\" sesuai identitas visual di atas; gunakan animasi dan transisi dari bagian 4.");
 L.push("- **Voiceover (VO):** *\""+(a.v||"[Tulis narasi 2-3 kalimat, nada "+tone+"]")+"\"*","");});
 L.push("## 4. Aturan Animasi & Gerakan");s.anim.forEach(function(x){L.push(x)});L.push("");
 L.push("## 5. Aturan & Sinkronisasi Audio (Wajib)");
