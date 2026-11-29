@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Generator Master Prompt Skill Motion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f4f8;--panel:#fff;--ink:#141a2b;--mute:#5d6783;--line:#d9deea;--acc:#5b3df5;--acc-ink:#fff;--code:#0f1424;--code-ink:#dfe6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d111c;--panel:#151b2b;--ink:#eef1fb;--mute:#97a1bf;--line:#273049;--acc:#8c78ff;--acc-ink:#0d111c;--code:#080b14;--code-ink:#dfe6ff}}
+:root[data-theme="dark"]{--bg:#0d111c;--panel:#151b2b;--ink:#eef1fb;--mute:#97a1bf;--line:#273049;--acc:#8c78ff;--acc-ink:#0d111c;--code:#080b14;--code-ink:#dfe6ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+header{padding:28px 20px 8px;max-width:1240px;margin:0 auto}
+h1{font:800 clamp(28px,5vw,44px)/1.05 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+header p{margin:0;color:var(--mute);max-width:62ch}
+main{display:grid;gap:18px;grid-template-columns:minmax(0,420px) minmax(0,1fr);max-width:1240px;margin:0 auto;padding:16px 20px 40px;align-items:start}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h2{font:700 15px "Bricolage Grotesque",sans-serif;margin:0 0 12px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=number],select,textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:14px}
+textarea{resize:vertical;min-height:110px;font-family:"IBM Plex Mono",monospace;font-size:13px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.styles{display:grid;gap:8px}
+.sty{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;font:inherit}
+.sty[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.sty b{display:block;font-size:14px}.sty small{color:var(--mute);font-size:12px}
+.sw{display:flex;flex:none;margin-top:3px}.sw i{width:14px;height:22px;display:block}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pal label{display:flex;align-items:center;gap:8px;font-weight:500;font-size:12px;margin:0}
+.pal input{width:34px;height:28px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;flex:none}
+.hint{font-size:12px;color:var(--mute);margin:4px 0 0}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:4px 0 14px}
+.bar div{display:flex;align-items:center;justify-content:center;font:500 11px "IBM Plex Mono",monospace;color:#fff;min-width:0;overflow:hidden;white-space:nowrap}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+button.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:8px;padding:10px 16px;font:600 14px Figtree,sans-serif;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.stat{font-size:12px;color:var(--mute);margin-left:auto;font-family:"IBM Plex Mono",monospace}
+#out{background:var(--code);color:var(--code-ink);font:400 12.5px/1.6 "IBM Plex Mono",monospace;min-height:560px;border:0;border-radius:10px;padding:16px;white-space:pre-wrap;width:100%}
+.toast{color:var(--acc);font-size:13px;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+<h1>Generator Master Prompt Skill Motion</h1>
+<p>Pilih gaya visual dari referensi, isi topik dan poin materi, lalu salin hasilnya sebagai file SKILL.md siap pakai untuk video edukasi vertikal 9:16.</p>
+</header>
+<main>
+<section class="panel" aria-label="Pengaturan">
+<h2>1. Gaya visual</h2>
+<div class="styles" id="styles"></div>
+
+<h2 style="margin-top:20px">2. Topik &amp; durasi</h2>
+<label for="topic">Topik video</label>
+<input type="text" id="topic" value="Asal muasal trigonometri dan jarak Bumi ke Bulan">
+<label for="sname">Nama skill (otomatis, bisa diubah)</label>
+<input type="text" id="sname">
+<div class="row">
+<div><label for="dur">Durasi (detik)</label><input type="number" id="dur" min="10" max="180" value="60"></div>
+<div><label for="tone">Gaya narasi</label>
+<select id="tone"><option>santai seperti teman bercerita</option><option>ramah seperti guru</option><option>tegas dan ringkas</option><option>sinematik dan dramatis</option></select></div>
+</div>
+
+<h2 style="margin-top:20px">3. Poin materi</h2>
+<label for="pts">Satu adegan per baris: Judul | Narasi (narasi boleh kosong)</label>
+<textarea id="pts">Misteri Kesebangunan Segitiga | Kalau sudutnya sama, hasil bagi sisi depan dan miring selalu tetap.
+Lahirnya Nama Sin, Cos, dan Tan | Depan per miring itu sinus, samping per miring itu kosinus, depan per samping itu tangen.
+Menarik Segitiga Raksasa ke Bulan | Jarak dua kota jadi sisi depan, sudut teleskop jadi teta.
+Eksekusi Rumus dan Kesimpulan | Jarak Bulan sama dengan jarak kota dibagi sin teta, sekitar 384 ribu kilometer.</textarea>
+<p class="hint" id="ptHint"></p>
+
+<h2 style="margin-top:20px">4. Warna terkunci</h2>
+<div class="pal" id="pal"></div>
+
+<h2 style="margin-top:20px">5. Audio</h2>
+<div class="row">
+<div><label for="voice">Suara edge-tts</label>
+<select id="voice"><option>id-ID-ArdiNeural</option><option>id-ID-GadisNeural</option></select></div>
+<div><label for="rate">Rate</label><input type="text" id="rate" value="+5%"></div>
+</div>
+<label for="extra">Catatan tambahan (opsional)</label>
+<textarea id="extra" style="min-height:64px" placeholder="Misal: akhiri dengan ajakan menyimpan video."></textarea>
+</section>
+
+<section class="panel" aria-label="Hasil">
+<h2>Pratinjau timeline</h2>
+<div class="bar" id="bar" role="img" aria-label="Pembagian durasi adegan"></div>
+<div class="tools">
+<button class="btn" id="copy">Salin master prompt</button>
+<button class="btn alt" id="theme">Ganti tema</button>
+<span class="toast" id="toast" role="status"></span>
+<span class="stat" id="stat"></span>
+</div>
+<textarea id="out" readonly aria-label="Master prompt hasil"></textarea>
+</section>
+</main>
+
+<script>
+var AUDIO_STD=[
+"- **Prioritas Sumber Suara:**",
+"  1. **Jika pengguna mengunggah file audio (`.mp3` / `.wav`):** Ekstrak durasi dan *timestamp* tiap kalimat terlebih dahulu (analisis audio/Whisper), lalu kunci durasi setiap {U} mengikuti tempo audio pengguna secara presisi.",
+"  2. **Jika pengguna tidak mengunggah audio:** Gunakan Python `edge-tts` dengan suara Bahasa Indonesia (`{V}`, rate `{R}`) untuk menghasilkan narasi per {U}, ukur durasi pasti setiap klip `.mp3`, lalu atur durasi *timeline* GSAP/Remotion masing-masing {U} agar sama persis dengan panjang klip audionya."
+];
+var P={
+notebook:{n:"Buku Catatan Spiral",d:"Halaman buku catatan bergaris, ilustrasi gambar tangan pastel, balik halaman",u:"halaman",us:"hal.",stack:"HTML5/SVG/GSAP atau Remotion",
+c:[["Meja kayu","#593A24"],["Kertas","#F9F4E8"],["Outline","#2B2520"],["Kawat spiral","#1E3A5F"],["Aksen kuning","#F9D466"],["Aksen terakota","#E07A5F"],["Hijau pastel","#8AC979"],["Teks","#1E2433"]],
+vis:function(c){return [
+"- **Resolusi & Rasio:** 1080x1920 piksel (9:16), 30 FPS.",
+"- **Kanvas Buku:** Latar meja luar `"+c[0]+"` (tekstur kayu vertikal tipis, bayangan jatuh lembut). Halaman `"+c[1]+"` dengan garis horizontal biru-abu `rgba(100, 116, 139, 0.22)`, margin kiri merah muda pudar, kawat spiral ganda `"+c[3]+"` di sisi kiri. Nomor halaman tulisan tangan di sudut kanan bawah (`hal. 01`, `hal. 02`, dst., bertambah tiap transisi).",
+"- **Ilustrasi Pastel:** Outline gambar tangan `"+c[2]+"` (3px, `stroke-linecap=\"round\"`). Sorotan utama `"+c[4]+"`, elemen kontras `"+c[5]+"`, elemen positif/alam `"+c[6]+"`.",
+"- **Tipografi:** *Patrick Hand*, *Architects Daughter*, atau *Fredoka* berwarna `"+c[7]+"` dengan outline putih tipis (2px). Rumus dan pecahan dirender bersih dengan garis pembagi bergaya goresan tangan."];},
+lay:["- **Area Atas (20%):** Judul mini adegan dengan garis bawah bergelombang dan ikon pemantik kecil.","- **Area Tengah (50%):** Panggung ilustrasi utama.","- **Area Bawah (30%):** Narasi dinamis muncul per 2-4 kata mengikuti ketukan suara, sejajar dengan garis buku."],
+anim:["- **Hand-Drawn Reveal:** `stroke-dashoffset` pada tiap jalur SVG (0.6-1.0s, ease-out), lalu fade-in warna isian.","- **Subtle Boil / Wiggle:** Rotasi mikro (+-1.5 derajat) dan pergeseran (+-2px) berulang pada elemen ilustrasi.","- **Page Flip 3D:** `rotateY(-180deg)` dengan `transform-origin: left center` (di posisi kawat spiral) saat pindah halaman."],
+sfx:["Goresan pensil halus saat garis digambar","Soft pop saat label atau hasil akhir muncul","Suara kertas dibalik tepat di titik transisi halaman"]},
+cosmic:{n:"Flat Vector Kosmik",d:"Vektor tanpa garis tepi ala Kurzgesagt, ruang angkasa kontras tinggi, infinite zoom",u:"babak",us:"babak",stack:"HTML5/SVG/GSAP atau Remotion",
+c:[["Angkasa gelap","#090D16"],["Angkasa terang","#131B2E"],["Emas","#FFB703"],["Oranye","#FB8500"],["Neon pink","#FF006E"],["Mint","#06D6A0"],["Biru laut","#118AB2"],["Teks","#F8F9FA"]],
+vis:function(c){return [
+"- **Resolusi & Rasio:** 1080x1920 piksel (9:16), 30 FPS.",
+"- **Lineless Flat Vector:** Tanpa stroke atau garis sketsa. Semua objek memakai bidang warna solid dan gradasi halus; kedalaman dari long shadow, glow, dan lapisan nebula semi-transparan.",
+"- **Palet Kosmik:** Latar gradasi `"+c[0]+"` ke `"+c[1]+"` dengan bintang putih dan debu nebula ungu `rgba(114, 9, 183, 0.18)`. Sorotan utama gradasi `"+c[2]+"` ke `"+c[3]+"`. Sinar laser `"+c[4]+"` ke `#FF5400` berpendar. Daratan `"+c[5]+"`, lautan `"+c[6]+"`. Kartu UI `#1B263B` opasitas 85%, radius 20px, border `1.5px solid rgba(255, 255, 255, 0.15)`.",
+"- **Tipografi:** *Plus Jakarta Sans*, *Montserrat*, atau *Poppins* bold berwarna `"+c[7]+"`; kata kunci disorot `"+c[2]+"` atau cyan `#00F5D4`."];},
+lay:["- **Area Atas (20%):** Pill badge indikator babak bergaya antarmuka sains.","- **Area Tengah (52%):** Panggung utama animasi vektor.","- **Area Bawah (28%):** Narasi dinamis per 2-4 kata di area gelap bersih."],
+anim:["- **Easing:** `cubic-bezier(0.22, 1, 0.36, 1)` atau GSAP `power3.out` / `expo.inOut` untuk zoom-out.","- **Infinite Zoom:** Transisi antar babak berupa zoom-out mulus dari detail ke skala kosmik.","- **Ambient Motion:** Rotasi planet perlahan, objek mengambang (+-4px), bintang berkedip acak.","- **Laser Beam Reveal:** `stroke-dashoffset` pada garis sinar."],
+sfx:["Digital whoosh lembut saat zoom-out","Soft synth blip atau chime saat kartu dan hasil akhir muncul","Laser beam hum sangat halus saat sinar ditembakkan"]},
+bento:{n:"Bento Grid 2x2 + Maskot Guru Bali",d:"Empat kartu bento dengan sorotan aktif oranye terakota dan guru berpakaian adat Bali",u:"adegan",us:"adegan",stack:"HTML5/CSS/GSAP atau Remotion",
+c:[["Kanvas","#F3EFE6"],["Biru dongker","#1E293B"],["Kartu aktif","#E05A1E"],["Kartu normal","#FFFFFF"],["Saput emas","#F4C430"]],
+vis:function(c){return [
+"- **Resolusi & Rasio:** Wajib 1080x1920 (9:16), 30 FPS. Dilarang merender 16:9.",
+"- **Maskot (lineless flat geometric vector):** Guru pria ramah berudeng putih, baju safari putih, kamen gelap `"+c[1]+"`, saput `"+c[4]+"`, berdiri di atas bayangan oval tipis. Pose tegak di kiri-atas, tersenyum, tangan kanan menunjuk ke judul atau grid.",
+"- **Palet:** Kanvas `"+c[0]+"`; judul dan subtitle `"+c[1]+"`; kartu aktif `"+c[2]+"` dengan teks putih dan ikon di lingkaran putih; kartu normal `"+c[3]+"` dengan bayangan `0 6px 18px rgba(0,0,0,0.05)` radius 16px; kartu sudah dibahas opacity 0.45.",
+"- **Tipografi:** *Plus Jakarta Sans* atau *Inter*; Bold 700 untuk judul dan label, Medium 500 untuk subtitle."];},
+lay:["- **Header & Maskot (28% atas):** Maskot di kiri (sekitar 320px); di kanan pil kategori (mis. `4 PILAR KONSEP`) dan judul maksimal 3-4 kata.","- **Bento Grid 2x2 (44% tengah):** 2 kolom x 2 baris, gap 20px, margin kiri-kanan 50px. Tiap kartu: ikon bulat kiri-atas, badge opsional, judul 1-3 kata di bawah.","- **Subtitle Kapsul (16% bawah):** Pil `"+"#1E293B"+"` dengan teks putih per frasa, aman di atas tombol navigasi Reels/TikTok."],
+anim:["- **Kemunculan Awal (detik 0-1.5):** Maskot, judul, dan empat kartu muncul berurutan (staggered scale-up, membal ringan).","- **Spotlight Switching:** Kartu yang sedang dibahas berubah ke oranye terakota dengan `scale(1.04)`; kartu sebelumnya meredup.","- **Idle Motion:** Maskot bernapas halus dan berkedip berkala."],
+sfx:["Soft pop saat kartu atau elemen kunci muncul","Whoosh berfrekuensi rendah pada pergantian sorotan kartu"]},
+map:{n:"Peta Kartografi Sinematik 2.5D",d:"Peta kuno 2.5D dengan pilar cahaya, rute animasi, dan tipografi serif emas",u:"adegan",us:"adegan",stack:"HTML5 Canvas/SVG/Three.js/GSAP atau Manim",
+c:[["Header gelap","#0B0D0C"],["Laut","#26382E"],["Daratan","#8C4A32"],["Emas terang","#F6D884"],["Emas tua","#C48F35"],["Kotak info","#1D3326"],["Pill kuning","#E5B83B"]],
+vis:function(c){return [
+"- **Resolusi & Rasio:** 1080x1920 (9:16), 30 FPS.",
+"- **Palet Kartografi:** Header `"+c[0]+"` memudar ke peta; laut `"+c[1]+"` dengan kontur tipis; daratan `"+c[2]+"` dengan bayangan tepi 2.5D; aksen judul dan rute gradasi `"+c[3]+"` ke `"+c[4]+"`; kotak info `"+c[5]+"` dengan border `2px solid #D4A359`, radius 12px; pill subtitle `"+c[6]+"` dengan teks `#111111`.",
+"- **Tipografi:** Judul dan label lokasi serif tebal (*Cinzel*, *Playfair Display*, atau *Georgia*); subjudul dan subtitle sans-serif tebal (*Plus Jakarta Sans* / *Montserrat ExtraBold*)."];},
+lay:["- **Header (22%):** Gradasi hitam, judul kapital emas 1-2 kata, pembatas berlian kecil, subjudul putih 2 baris.","- **Peta (55%):** Perspektif miring 2.5D; titik pusat memancarkan pilar cahaya dan rute bercahaya ke titik tujuan; ikon bergerak menyusuri rute.","- **Kotak Informasi (15% bawah):** Angka atau tahun penting dan kesimpulan singkat."],
+anim:["- **Kamera Sinematik:** Zoom-in perlahan dan pan halus mengikuti rute aktif.","- **Rute & Pilar Cahaya:** Garis tergambar bertahap (`stroke-dashoffset`), ikon pop-up di ujung rute.","- **Subtitle Dinamis:** Per 2-3 kata di sekitar 30% dari atas, kata kunci disorot kotak kuning."],
+sfx:["Soft pop saat ikon tujuan muncul","Whoosh berfrekuensi rendah pada gerakan kamera utama"]},
+card:{n:"Kartu Modular + Maskot Mentor",d:"Infografis kartu modular krem-biru dongker-kuning dengan mentor line-art",u:"kartu",us:"kartu",stack:"HTML5/CSS/GSAP atau Remotion",
+c:[["Latar gading","#FAF6EE"],["Biru dongker","#112240"],["Kuning emas","#F4C430"],["Gelombang","#F9E79F"],["Kartu info","#FFFDF5"]],
+vis:function(c){return [
+"- **Resolusi & Rasio:** 1080x1920 (9:16), 30 FPS.",
+"- **Palet:** Latar `"+c[0]+"` dengan gelombang `"+c[3]+"` (opacity 0.4) di kanan bawah; primer `"+c[1]+"`; aksen `"+c[2]+"`; kartu poin putih dengan bayangan `0 8px 20px rgba(17, 34, 64, 0.06)` radius 16px; kartu info `"+c[4]+"` dengan border tipis `"+c[2]+"`.",
+"- **Tipografi:** *Plus Jakarta Sans* atau *Nunito*; Bold 700 untuk judul dan poin, Medium 500 untuk detail."];},
+lay:["- **Header (20%):** Pill badge `"+"#112240"+"` berteks kuning kapital dan judul maksimal 3-4 kata.","- **Area Utama (55%, asimetris):** Kiri 35% mentor line-art menunjuk ke kartu; kanan 65% tumpukan 4-5 kartu: kategori kuning, dua sub-poin putih, kartu data/rumus, kartu kesimpulan biru dongker.","- **Subtitle (15% bawah):** Kapsul `"+"#112240"+"` dengan kata kunci disorot kuning."],
+anim:["- **Staggered Pop-In:** Judul dan mentor fade-up detik 0-1; kartu muncul satu per satu (slide-left + scale) dengan `cubic-bezier(0.34, 1.56, 0.64, 1)`.","- **Idle Motion:** Mentor bernapas atau mengangguk ringan.","- **Subtitle Sinkron:** Caption berganti mengikuti kata kunci tiap kartu."],
+sfx:["Soft pop saat kartu muncul","Whoosh halus pada pergantian poin"]}
+};
+var $=function(i){return document.getElementById(i)};
+var cur="notebook",cols={},nameEdited=false;
+var COLORS=["#5b3df5","#e07a5f","#118ab2","#2a9d6f","#c48f35","#d6336c"];
+
+function slug(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").split("-").slice(0,5).join("-")}
+function tm(s){s=Math.round(s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function parse(){return $("pts").value.split("\n").map(function(l){return l.trim()}).filter(Boolean).map(function(l){var p=l.split("|");return{t:p[0].trim(),v:(p[1]||"").trim()}})}
+
+function buildStyles(){
+$("styles").innerHTML="";
+Object.keys(P).forEach(function(k){
+var b=document.createElement("button");b.className="sty";b.type="button";b.setAttribute("aria-pressed",k===cur);
+var sw=P[k].c.slice(0,4).map(function(x){return '<i style="background:'+x[1]+'"></i>'}).join("");
+b.innerHTML='<span class="sw">'+sw+'</span><span><b>'+P[k].n+'</b><small>'+P[k].d+'</small></span>';
+b.onclick=function(){cur=k;cols={};buildStyles();buildPal();if(k==="bento"&&parse().length!==4)$("ptHint").textContent="Gaya Bento Grid dirancang untuk tepat 4 poin.";update()};
+$("styles").appendChild(b)})}
+function buildPal(){
+$("pal").innerHTML="";
+P[cur].c.forEach(function(x,i){
+var l=document.createElement("label");l.innerHTML='<input type="color" value="'+x[1]+'" aria-label="'+x[0]+'"><span>'+x[0]+'</span>';
+l.firstChild.oninput=function(e){cols[i]=e.target.value;update()};
+$("pal").appendChild(l)})}
+function palette(){return P[cur].c.map(function(x,i){return (cols[i]||x[1]).toUpperCase()})}
+
+function build(){
+var s=P[cur],c=palette(),sc=parse(),D=Math.max(10,+$("dur").value||60),n=sc.length||1,per=D/n;
+var name=$("sname").value||"motion-explainer",topic=$("topic").value.trim()||"[isi topik]";
+var V=$("voice").value,R=$("rate").value||"+5%",tone=$("tone").value;
+var L=[];
+L.push("---","name: "+name,"description: Membuat video motion graphic edukasi vertikal (9:16) berdurasi "+D+" detik bergaya "+s.n+" tentang "+topic+", lengkap dengan sinkronisasi audio wajib.","---","");
+L.push("# Instruksi Pembuatan Video Penjelasan Gaya "+s.n+": "+topic,"");
+L.push("Buat video animasi vertikal (9:16) berdurasi **"+D+"-"+(D+5)+" detik** menggunakan kode ("+s.stack+") dan FFmpeg dengan mengunci seluruh identitas visual, struktur "+s.u+", serta sinkronisasi audio di bawah ini. Gaya bahasa narasi: "+tone+".","");
+L.push("## 1. Identitas Visual & Palet Warna (Terkunci)");s.vis(c).forEach(function(x){L.push(x)});L.push("");
+L.push("## 2. Tata Letak Layar (9:16 Safe Zone)");s.lay.forEach(function(x){L.push(x)});L.push("");
+L.push("## 3. Rincian Adegan & Storyboard (Total ~"+D+" Detik, "+n+" "+s.u[0].toUpperCase()+s.u.slice(1)+")","");
+sc.forEach(function(a,i){
+var st=i*per,en=(i+1)*per,lab=s.us==="hal."?"hal. "+String(i+1).padStart(2,"0"):s.u+" "+(i+1);
+L.push("### "+s.u[0].toUpperCase()+s.u.slice(1)+" "+(i+1)+" (`"+lab+"` | "+tm(st)+" - "+tm(en)+"): "+a.t);
+if(i>0&&cur==="notebook")L.push("- **Transisi:** Efek balik halaman kertas ke kiri dengan SFX kertas dibalik.");
+if(i>0&&cur==="cosmic")L.push("- **Transisi:** Morph atau zoom mulus dari elemen "+s.u+" sebelumnya.");
+if(cur==="bento")L.push("- **Kartu Aktif:** Kartu "+(i+1)+" berubah menjadi oranye terakota; kartu sebelumnya meredup. Label kartu: 1-3 kata dari \""+a.t+"\".");
+L.push("- **Visual:** Rancang ilustrasi untuk \""+a.t+"\" sesuai identitas visual di atas; gunakan animasi dan transisi dari bagian 4.");
+L.push("- **Voiceover (VO):** *\""+(a.v||"[Tulis narasi 2-3 kalimat, nada "+tone+"]")+"\"*","");});
+L.push("## 4. Aturan Animasi & Gerakan");s.anim.forEach(function(x){L.push(x)});L.push("");
+L.push("## 5. Aturan & Sinkronisasi Audio (Wajib)");
+AUDIO_STD.forEach(function(x){L.push(x.split("{U}").join(s.u).split("{V}").join(V).split("{R}").join(R))});
+L.push("- **Efek Suara (SFX) Minimalis:>");
+s.sfx.forEach(function(x){L.push("  - "+x)});
+L.push("- **Penggabungan Akhir (FFmpeg):** Setelah video visual selesai dirender, wajib gabungkan trek video, narasi voiceover, dan SFX menggunakan `ffmpeg` menjadi satu file output akhir bernama `final_video.mp4` dengan volume narasi di `-3dB` dan SFX di `-18dB`.");
+var ex=$("extra").value.trim();if(ex){L.push("","## 6. Catatan Tambahan","- "+ex)}
+return L.join("\n").replace("Minimalis:>","Minimalis:**");}
+
+function update(){
+var out=build();$("out").value=out;
+var sc=parse(),n=sc.length||1;
+$("bar").innerHTML=sc.map(function(a,i){return '<div style="flex:1;background:'+COLORS[i%6]+'" title="'+a.t.replace(/"/g,"")+'">'+(i+1)+". "+a.t+"</div>"}).join("");
+$("stat").textContent=out.length.toLocaleString("id-ID")+" karakter | "+n+" adegan | "+(Math.round($("dur").value/n*10)/10)+" dtk/adegan";
+}
+$("topic").oninput=function(){if(!nameEdited)$("sname").value=slug($("topic").value);update()};
+$("sname").oninput=function(){nameEdited=true;update()};
+["dur","tone","pts","voice","rate","extra"].forEach(function(i){$(i).oninput=update;$(i).onchange=update});
+$("copy").onclick=function(){
+var t=$("toast"),o=$("out");
+function ok(){t.textContent="Tersalin.";setTimeout(function(){t.textContent=""},1800)}
+try{navigator.clipboard.writeText(o.value).then(ok,function(){o.select();document.execCommand("copy");ok()})}catch(e){o.select();try{document.execCommand("copy");ok()}catch(_){t.textContent="Pilih teks lalu salin manual."}}};
+$("theme").onclick=function(){
+var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
+r.setAttribute("data-theme",d?"light":"dark")};
+$("sname").value=slug($("topic").value);
+buildStyles();buildPal();update();
+</script>
+</body>
+</html>
